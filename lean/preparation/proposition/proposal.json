@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, define\n$$\na(n)=\\sum_{k=0}^{n}\\binom{-n}{k}\\binom{-3n}{k}.\n$$",
+      "id": "sequence-sum",
+      "lean_fragment": "  let a (n : ℕ) : ℤ :=\n    Finset.sum (Finset.range (n + 1)) (fun k =>\n      Ring.choose (-(n : ℤ)) k * Ring.choose (-(3 * (n : ℤ))) k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $m$ and a nonnegative integer $k$, the generalized binomial coefficient is\n$$\n\\binom{m}{k}=\\frac{\\prod_{j=0}^{k-1}(m-j)}{k!}.\n$$\nThe empty product is one. The sum defining $a(n)$ includes both endpoints.",
+      "id": "generalized-binomial",
+      "lean_fragment": "    Finset.sum (Finset.range (n + 1)) (fun k =>\n      Ring.choose (-(n : ℤ)) k * Ring.choose (-(3 * (n : ℤ))) k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that, for every prime $p\\ge 5$ and every integer $r\\ge 2$,",
+      "id": "prime-and-exponent",
+      "lean_fragment": "  ∀ (p r : ℕ), Nat.Prime p → 5 ≤ p → 2 ≤ r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(p^r)\\equiv a(p^{r-1})\\pmod{p^{3r+3}}?\n$$",
+      "id": "successive-power-congruence",
+      "lean_fragment": "    (p : ℤ) ^ (3 * r + 3) ∣ a (p ^ r) - a (p ^ (r - 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f147e0be3de4e3ba5f9b7785e438a411e48ca84",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the full first conjecture, using an inclusive finite sum of generalized binomial coefficients with signed upper arguments and integer divisibility for the congruence.",
+      "credit": "The On-Line Encyclopedia of Integer Sequences credits Peter Bala as the entry author. The first conjecture appears without a separate signature in the comments of revision forty-four.",
+      "motivation": "The conjecture asks how strongly the two values of a fixed binomial sum are congruent at consecutive powers of a prime. Its modulus exponent is three times the larger input exponent plus three.",
+      "statement": "For each nonnegative integer $n$, define\n$$\na(n)=\\sum_{k=0}^{n}\\binom{-n}{k}\\binom{-3n}{k}.\n$$\nIs it true that, for every prime $p\\ge 5$ and every integer $r\\ge 2$,\n$$\na(p^r)\\equiv a(p^{r-1})\\pmod{p^{3r+3}}?\n$$",
+      "title": "Supercongruence at successive prime powers in OEIS A397436"
+    },
+    "zh": {
+      "contribution": "Lean 目标完整表达评论栏的第一条猜想。有限和保留两个端点，广义二项式系数使用整数上标，同余关系用整数整除表示。",
+      "credit": "《整数数列在线百科全书》的条目署名为 Peter Bala。第四十四版评论栏第一条猜想无单独署名。",
+      "motivation": "该猜想考察固定二项式和在同一素数的相邻两个幂处的取值之差，是否具有随较大幂指数增长的整除性。模数指数是较大幂指数的三倍再加三。",
+      "statement": "对每个非负整数 $n$，定义\n$$\na(n)=\\sum_{k=0}^{n}\\binom{-n}{k}\\binom{-3n}{k}.\n$$\n是否对每个素数 $p\\ge 5$ 和每个整数 $r\\ge 2$ 都有\n$$\na(p^r)\\equiv a(p^{r-1})\\pmod{p^{3r+3}}?\n$$",
+      "title": "OEIS A397436 在相邻素数幂处的超同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-000928-76A1-BalaBinomialSupercongruenceAtSuccessivePrimePowers",
+  "review_scope": {
+    "boundary_cases": "The finite range includes index zero and the upper endpoint, even at input zero. At the smallest admissible exponent, the preceding exponent is one and the modulus exponent is nine. Five is included among the primes.",
+    "correspondence": {
+      "conclusion": "The prime raised to three times the larger input exponent plus three divides the larger-index sequence value minus the immediately preceding prime-power sequence value.",
+      "correspondence": "The finite range ends at the input after including zero. Generalized binomial coefficients over the integers preserve negative upper arguments. Integer divisibility of the signed difference expresses the requested congruence.",
+      "definitions": "The fixed integer sequence is the inclusive sum of products of generalized binomial coefficients. The two upper arguments are the negative of the input and the negative of three times the input.",
+      "hypotheses": "For every prime at least five and every integer exponent at least two, the Lean implications impose both lower bounds and natural primality.",
+      "reviewer": "site-review-h5JblmAFgRO1X8Vgw-A0oAPCrRky2Tu1k4Wvp_MkBZY",
+      "scope": "The target is the positive assertion of the first conjecture. The second and third numbered conjectures and the separate first-power formula have their own parameters and moduli.",
+      "source_statement": "Revision forty-four, first numbered conjecture in the comments, together with the first formula in the formulas section and the sequence offset zero."
+    },
+    "dependencies": "The target uses Mathlib for finite sums, generalized binomial coefficients, primality and integer divisibility. The formal refutation of the third conjecture has a separate target.",
+    "domains": "Sequence and summation indices are natural numbers and the sequence values are integers. The lower bounds on the prime and exponent give the same admissible natural and integer inputs.",
+    "nonvacuity": "Prime five and exponent two satisfy the hypotheses. The sequence is defined for all nonnegative inputs, with a single summand at input zero.",
+    "preparer": "site-publication-4f147e0be3de4e3ba5f9b7785e438a411e48ca84",
+    "reviewer": "site-review-h5JblmAFgRO1X8Vgw-A0oAPCrRky2Tu1k4Wvp_MkBZY",
+    "source_sha256": "2b8799cef96434b4ccc6ee7fe7b318c15ebcd01fe5647084d06769bdcf3c4aec",
+    "target_digest": "b2256952b6af61a4fa2a2a7da4a991bb09c40b220f26447b62589266ebf2c8ff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS entry A397436, revision forty-four, first numbered conjecture in the comments, with the sequence defined in the first formula of the formulas section.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala is credited as the author of the OEIS entry in its byline. The first conjecture appears in the entry’s comments.",
+    "revision": "4f147e0be3de4e3ba5f9b7785e438a411e48ca84",
+    "sha256": "2b8799cef96434b4ccc6ee7fe7b318c15ebcd01fe5647084d06769bdcf3c4aec"
+  },
+  "source_digest": "2b8799cef96434b4ccc6ee7fe7b318c15ebcd01fe5647084d06769bdcf3c4aec",
+  "sources": {
+    "README.md": {
+      "sha256": "2b8799cef96434b4ccc6ee7fe7b318c15ebcd01fe5647084d06769bdcf3c4aec"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let a (n : ℕ) : ℤ :=\n    Finset.sum (Finset.range (n + 1)) (fun k =>\n      Ring.choose (-(n : ℤ)) k * Ring.choose (-(3 * (n : ℤ))) k)\n  ∀ (p r : ℕ), Nat.Prime p → 5 ≤ p → 2 ≤ r →\n    (p : ℤ) ^ (3 * r + 3) ∣ a (p ^ r) - a (p ^ (r - 1))\n",
+    "state": "preparing",
+    "target_digest": "b2256952b6af61a4fa2a2a7da4a991bb09c40b220f26447b62589266ebf2c8ff"
+  },
+  "target_id": "proposition"
+}
