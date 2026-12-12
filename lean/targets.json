@@ -24,6 +24,30 @@
           "value": "该猜想给出固定二项式和在相邻两个素数幂处的取值之差随幂指数增长的整除阶下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The finite range includes index zero and the upper endpoint, even at input zero. At the smallest admissible exponent, the preceding exponent is one and the modulus exponent is nine. Five is included among the primes.",
+        "correspondence": {
+          "conclusion": "The prime raised to three times the larger input exponent plus three divides the larger-index sequence value minus the immediately preceding prime-power sequence value.",
+          "correspondence": "The finite range ends at the input after including zero. Generalized binomial coefficients over the integers preserve negative upper arguments. Integer divisibility of the signed difference expresses the requested congruence.",
+          "definitions": "The fixed integer sequence is the inclusive sum of products of generalized binomial coefficients. The two upper arguments are the negative of the input and the negative of three times the input.",
+          "hypotheses": "For every prime at least five and every integer exponent at least two, the Lean implications impose both lower bounds and natural primality.",
+          "reviewer": "site-review-h5JblmAFgRO1X8Vgw-A0oAPCrRky2Tu1k4Wvp_MkBZY",
+          "scope": "The target is the positive assertion of the first conjecture. The second and third numbered conjectures and the separate first-power formula have their own parameters and moduli.",
+          "source_statement": "Revision forty-four, first numbered conjecture in the comments, together with the first formula in the formulas section and the sequence offset zero."
+        },
+        "dependencies": "The target uses Mathlib for finite sums, generalized binomial coefficients, primality and integer divisibility. The formal refutation of the third conjecture has a separate target.",
+        "domains": "Sequence and summation indices are natural numbers and the sequence values are integers. The lower bounds on the prime and exponent give the same admissible natural and integer inputs.",
+        "evidence": {
+          "audit_sha256": "db685dfa248202349b43f1701180d5bede383c4bbfa34bb3ede0321907cfbac0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "50eba5dc2eb06bb446446b4343a09697d75cd179bf3cc4bc2ccc2b902aacce63"
+        },
+        "nonvacuity": "Prime five and exponent two satisfy the hypotheses. The sequence is defined for all nonnegative inputs, with a single summand at input zero.",
+        "preparer": "site-publication-4f147e0be3de4e3ba5f9b7785e438a411e48ca84",
+        "reviewer": "site-review-h5JblmAFgRO1X8Vgw-A0oAPCrRky2Tu1k4Wvp_MkBZY",
+        "source_sha256": "2b8799cef96434b4ccc6ee7fe7b318c15ebcd01fe5647084d06769bdcf3c4aec",
+        "target_digest": "b2256952b6af61a4fa2a2a7da4a991bb09c40b220f26447b62589266ebf2c8ff"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "4f147e0be3de4e3ba5f9b7785e438a411e48ca84",
         "sha256": "2b8799cef96434b4ccc6ee7fe7b318c15ebcd01fe5647084d06769bdcf3c4aec"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b2256952b6af61a4fa2a2a7da4a991bb09c40b220f26447b62589266ebf2c8ff"
     }
   }
