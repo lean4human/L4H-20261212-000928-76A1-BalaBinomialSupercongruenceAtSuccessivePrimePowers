@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The range of size one plus the input includes both endpoints. At input zero the range contains just zero and the only summand is one.",
+      "clause": "sequence-sum",
+      "conclusion": "The Lean local sequence gives the integer values of the sum defined in the first formula of the entry and used by the first conjecture.",
+      "definitions": "The summand multiplies two generalized binomial coefficients with the same lower index. Their upper arguments are the negative input and the negative triple of the input.",
+      "dependencies": "The sequence uses Mathlib generalized binomial coefficients over the integers, integer multiplication and a finite sum.",
+      "hypotheses": "The sequence input is a nonnegative integer. The two upper arguments are computed in the integers, preserving their negative signs.",
+      "nonvacuity": "At input one the range has two terms and their sum is four, consistent with the entry’s initial sequence data.",
+      "quantifiers": "The local sequence is defined for every natural input and sums over natural indices from zero through that input.",
+      "scope_and_credit": "The sequence comes from the first formula of the entry credited to Peter Bala. The target retains the first conjecture’s two signed factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero lower argument gives the empty product and factorial one, so each binomial coefficient then equals one.",
+      "clause": "generalized-binomial",
+      "conclusion": "The integer generalized binomial gives the two coefficient values prescribed by the frozen convention and the signed formula in the entry.",
+      "definitions": "The generalized coefficient is the falling product with as many factors as the lower argument, divided exactly by its factorial.",
+      "dependencies": "Mathlib provides Ring.choose over the integers with the generalized falling-product semantics. The finite range supplies both endpoints.",
+      "hypotheses": "The lower argument is a natural summation index, its factorial is positive, and the upper arguments may be any integers.",
+      "nonvacuity": "At input one and lower argument one, the two coefficients are negative one and negative three, yielding product three.",
+      "quantifiers": "The generalized binomial convention permits any integer upper argument and every nonnegative integer lower argument.",
+      "scope_and_credit": "The frozen convention explains the signed coefficients in the original entry. The first conjecture specializes them to the two displayed upper arguments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Prime five and exponent two are included. At exponent two, its natural predecessor is one, the same as its integer predecessor.",
+      "clause": "prime-and-exponent",
+      "conclusion": "The integer divisibility must hold for every pair satisfying all three hypotheses.",
+      "definitions": "Natural primality expresses positive prime integer. The separate exponent denotes the larger prime-power input exponent.",
+      "dependencies": "The implication chain uses Mathlib primality and natural order. The exponent lower bound justifies the natural-number representation.",
+      "hypotheses": "The hypotheses require primality, a prime at least five, and an exponent at least two. These conditions define the same domain as the source.",
+      "nonvacuity": "Five is prime and two meets the exponent bound, so the hypotheses admit this pair.",
+      "quantifiers": "The prime and exponent are quantified independently. Their lower bounds let natural quantifiers cover all admissible source integers.",
+      "scope_and_credit": "The quantifiers are those in the first numbered conjecture of the entry attributed to Peter Bala.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent two, the arguments are the square of the prime and the prime itself, and the modulus is the ninth power of the prime.",
+      "clause": "successive-power-congruence",
+      "conclusion": "The prime raised to three times the larger input exponent plus three divides the larger-index sequence value minus the preceding-index value. This is integer congruence.",
+      "definitions": "Both sequence inputs are natural powers of the prime. The modulus uses the prime cast to the integer sequence codomain.",
+      "dependencies": "The translation uses the standard equivalence of integer congruence and divisibility of the difference with the stated sequence definition.",
+      "hypotheses": "The prime lower bound gives a positive modulus. The exponent lower bound ensures natural subtraction represents the preceding exponent exactly.",
+      "nonvacuity": "At prime five and exponent two the congruence has two finite sequence values and a nonzero modulus.",
+      "quantifiers": "The same universally quantified prime and exponent determine both sequence inputs and the modulus.",
+      "scope_and_credit": "This is the first numbered conjecture in its positive direction. The next two conjectures use their own quantifiers and moduli.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "50eba5dc2eb06bb446446b4343a09697d75cd179bf3cc4bc2ccc2b902aacce63",
+  "repository": "lean4human/L4H-20261212-000928-76A1-BalaBinomialSupercongruenceAtSuccessivePrimePowers",
+  "reviewer_operation": "site-review-h5JblmAFgRO1X8Vgw-A0oAPCrRky2Tu1k4Wvp_MkBZY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first numbered conjecture specifies the domains of the prime and exponent, the two sequence inputs, and the modulus. The first formula and the sequence offset supply the fixed inclusive signed binomial sum on nonnegative inputs. The frozen definitions, hypotheses and integer divisibility cover all these components. The other numbered items and the separate first-power formula retain their own scopes.",
+  "source_digest": "2b8799cef96434b4ccc6ee7fe7b318c15ebcd01fe5647084d06769bdcf3c4aec",
+  "target_id": "proposition"
+}
