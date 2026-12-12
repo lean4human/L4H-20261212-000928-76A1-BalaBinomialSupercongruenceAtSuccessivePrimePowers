@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-000928-76A1-BalaBinomialSupercongruenceAtSuccessivePrimePowers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, define\n$$\na(n)=\\sum_{k=0}^{n}\\binom{-n}{k}\\binom{-3n}{k}.\n$$\nIs it true that, for every prime $p\\ge 5$ and every integer $r\\ge 2$,\n$$\na(p^r)\\equiv a(p^{r-1})\\pmod{p^{3r+3}}?\n$$",
+          "title": "Supercongruence at successive prime powers in OEIS A397436",
+          "value": "The conjecture specifies how divisibility by the prime grows when the fixed binomial sum is evaluated at two successive prime powers."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，定义\n$$\na(n)=\\sum_{k=0}^{n}\\binom{-n}{k}\\binom{-3n}{k}.\n$$\n是否对每个素数 $p\\ge 5$ 和每个整数 $r\\ge 2$ 都有\n$$\na(p^r)\\equiv a(p^{r-1})\\pmod{p^{3r+3}}?\n$$",
+          "title": "OEIS A397436 在相邻素数幂处的超同余猜想",
+          "value": "该猜想给出固定二项式和在相邻两个素数幂处的取值之差随幂指数增长的整除阶下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS entry A397436, revision forty-four, first numbered conjecture in the comments, with the sequence defined in the first formula of the formulas section.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala is credited as the author of the OEIS entry in its byline. The first conjecture appears in the entry’s comments.",
+        "revision": "4f147e0be3de4e3ba5f9b7785e438a411e48ca84",
+        "sha256": "2b8799cef96434b4ccc6ee7fe7b318c15ebcd01fe5647084d06769bdcf3c4aec"
+      },
+      "state": "preparing",
+      "target_digest": "b2256952b6af61a4fa2a2a7da4a991bb09c40b220f26447b62589266ebf2c8ff"
+    }
+  }
 }
